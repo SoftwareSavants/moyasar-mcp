@@ -89,7 +89,13 @@ export function summarizePayments(payments: Payment[]): AccountSummary {
   let refundedCount = 0;
   for (const p of payments) {
     counts[p.status] = (counts[p.status] ?? 0) + 1;
-    volume += p.amount;
+    const moneyMoved =
+      p.status === "paid" ||
+      p.status === "captured" ||
+      p.status === "refunded" ||
+      p.refunded > 0 ||
+      p.captured > 0;
+    if (moneyMoved) volume += p.amount;
     if (p.status === "refunded" || p.refunded > 0) refundedCount += 1;
   }
   const currency = payments[0]?.currency ?? "SAR";

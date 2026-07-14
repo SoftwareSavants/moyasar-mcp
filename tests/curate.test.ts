@@ -64,4 +64,22 @@ describe("summarizePayments", () => {
     expect(summary.total_count).toBe(0);
     expect(summary.refund_rate_pct).toBe(0);
   });
+
+  it("excludes failed and initiated payments from volume but keeps them in counts", () => {
+    const refunded: Payment = {
+      ...basePayment, id: "pay_2", status: "refunded", refunded: 15000,
+    };
+    const failed: Payment = {
+      ...basePayment, id: "pay_3", status: "failed", amount: 99999,
+    };
+    const initiated: Payment = {
+      ...basePayment, id: "pay_4", status: "initiated", amount: 88888,
+    };
+    const summary = summarizePayments([basePayment, refunded, failed, initiated]);
+    expect(summary.total_count).toBe(4);
+    expect(summary.counts_by_status).toEqual({
+      paid: 1, refunded: 1, failed: 1, initiated: 1,
+    });
+    expect(summary.total_volume_format).toBe("300.00 SAR");
+  });
 });

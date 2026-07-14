@@ -232,7 +232,7 @@ const server = new McpServer({ name: "moyasar", version: "0.1.0" }, {})
       name: "moyasar_capture_payment",
       title: "Capture Authorized Payment",
       description:
-        "Capture funds held by a manual authorization (payment status 'authorized'). Omit amount to capture the full hold. Fails for payments in any other status.",
+        "Capture funds held by a manual authorization (payment status 'authorized'). Omit amount to capture the full authorized amount (fetched automatically). Fails for payments in any other status.",
       inputSchema: {
         payment_id: z.string().describe("Authorized payment ID (UUID)"),
         amount: z.number().int().min(100).optional().describe(`Partial capture. ${AMOUNT_DESC} Omit for full capture.`),
@@ -244,7 +244,12 @@ const server = new McpServer({ name: "moyasar", version: "0.1.0" }, {})
     async ({ payment_id, amount }) =>
       runTool(
         (d) => `Captured ${d.payment?.captured_format} on payment ${d.payment?.id}.`,
-        async () => ({ payment: slimPayment(await client().capturePayment(payment_id, amount)) }),
+        async () => {
+          const c = client();
+          const captureAmount =
+            amount ?? (await c.fetchPayment(payment_id)).amount;
+          return { payment: slimPayment(await c.capturePayment(payment_id, captureAmount)) };
+        },
       ),
   )
   .registerTool(

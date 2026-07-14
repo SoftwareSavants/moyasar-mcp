@@ -45,7 +45,7 @@ export class MoyasarClient {
   ) {}
 
   private async request<T>(
-    method: "GET" | "POST",
+    method: "GET" | "POST" | "PUT",
     path: string,
     options: { query?: Record<string, string | number | undefined>; body?: unknown } = {},
   ): Promise<T> {
@@ -107,6 +107,6 @@ export class MoyasarClient {
   }
 
   cancelInvoice(id: string): Promise<Invoice> {
-    return this.request("POST", `/invoices/${id}/cancel`, { body: {} });
+    return this.request("PUT", `/invoices/${id}/cancel`, { body: {} });
   }
 }

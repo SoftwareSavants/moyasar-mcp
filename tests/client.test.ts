@@ -58,7 +58,20 @@ describe("MoyasarClient", () => {
     expect(JSON.parse(init.body as string)).toEqual({ amount: 5000 });
   });
 
-  it("POSTs invoice cancel to /invoices/{id}/cancel", async () => {
+  it("POSTs capture with optional amount", async () => {
+    const fetchFn = mockFetch(200, { ...PAYMENT, status: "captured" });
+    const client = new MoyasarClient("sk_test_abc", fetchFn);
+    await client.capturePayment("pay_1", 5000);
+    const [url, init] = (fetchFn as ReturnType<typeof vi.fn>).mock.calls[0] as [
+      string,
+      RequestInit,
+    ];
+    expect(url).toBe("https://api.moyasar.com/v1/payments/pay_1/capture");
+    expect(init.method).toBe("POST");
+    expect(JSON.parse(init.body as string)).toEqual({ amount: 5000 });
+  });
+
+  it("PUTs invoice cancel to /invoices/{id}/cancel", async () => {
     const fetchFn = mockFetch(200, { id: "inv_1", status: "canceled" });
     const client = new MoyasarClient("sk_test_abc", fetchFn);
     await client.cancelInvoice("inv_1");
@@ -67,7 +80,7 @@ describe("MoyasarClient", () => {
       RequestInit,
     ];
     expect(url).toBe("https://api.moyasar.com/v1/invoices/inv_1/cancel");
-    expect(init.method).toBe("POST");
+    expect(init.method).toBe("PUT");
   });
 
   it("throws MoyasarApiError with guidance on API errors", async () => {
