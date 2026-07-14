@@ -1,4 +1,14 @@
-// Placeholder view — replaced in Task 7 with the real UI.
-export default function View() {
-  return null;
+import { useToolInfo } from "../helpers.js";
+import { PaymentLinkCard } from "./components/payment-link-card.js";
+
+export default function PaymentLinkFetch() {
+  const { output, isPending } = useToolInfo<"moyasar_fetch_invoice">();
+  return (
+    <PaymentLinkCard
+      invoice={output?.invoice}
+      error={output?.error}
+      isPending={isPending}
+      pendingLabel="Checking payment link"
+    />
+  );
 }
