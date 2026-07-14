@@ -1270,9 +1270,11 @@ git commit -m "feat: register 11 moyasar tools with curated outputs"
 
 ### Task 7: Views
 
+> **AMENDMENT (discovered in Task 6):** Skybridge enforces one tool per view component, so views cannot be shared across tools. Each of the 11 tools gets its own component name — a thin wrapper that renders a shared card component. Mapping: `payment-link-create`/`payment-link-fetch`/`payment-link-cancel` wrap a shared PaymentLinkCard (this task's payment-link.tsx code); `payment-create`/`payment-fetch`/`payment-refund`/`payment-capture`/`payment-void` wrap a shared PaymentCard (this task's payment-status.tsx code); `transactions`, `invoices`, `account-summary` stay 1:1 as written. Shared cards live in `src/views/components/`; each wrapper calls `useToolInfo<"its-own-tool">()` and passes output to the shared card. The scaffold's layout puts views at `src/views/`, not `views/`.
+
 **Files:**
-- Create: `views/ui.tsx`, `views/payment-link.tsx`, `views/payment-status.tsx`, `views/transactions.tsx`, `views/invoices.tsx`, `views/account-summary.tsx`
-- Delete: scaffold example views no longer referenced
+- Create: `src/views/components/ui.tsx` (shared primitives), `src/views/components/payment-link-card.tsx`, `src/views/components/payment-card.tsx`, plus 11 thin wrapper views `src/views/<component-name>.tsx` per the amendment mapping (replacing Task 6's placeholders)
+- Delete: scaffold example views no longer referenced (already removed in Task 6)
 
 **Interfaces:**
 - Consumes: `useToolInfo` from `helpers.ts` (scaffold generates via `generateHelpers<AppType>`); structuredContent shapes from Task 6 (`{ invoice }`, `{ payment }`, `{ payments, meta }`, `{ invoices, meta }`, `{ summary }`, each with optional `error`).
