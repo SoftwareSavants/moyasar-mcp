@@ -7,7 +7,7 @@ export default function PaymentCapture() {
     <PaymentCard
       payment={output?.payment}
       error={output?.error}
-      isPending={isPending}
+      isPending={isPending || output === undefined}
       pendingLabel="Capturing payment"
     />
   );

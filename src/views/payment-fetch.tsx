@@ -7,7 +7,7 @@ export default function PaymentFetch() {
     <PaymentCard
       payment={output?.payment}
       error={output?.error}
-      isPending={isPending}
+      isPending={isPending || output === undefined}
       pendingLabel="Loading payment"
     />
   );

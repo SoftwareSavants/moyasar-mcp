@@ -7,7 +7,7 @@ export default function PaymentRefund() {
     <PaymentCard
       payment={output?.payment}
       error={output?.error}
-      isPending={isPending}
+      isPending={isPending || output === undefined}
       pendingLabel="Processing refund"
     />
   );

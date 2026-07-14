@@ -7,7 +7,7 @@ export default function PaymentLinkCancel() {
     <PaymentLinkCard
       invoice={output?.invoice}
       error={output?.error}
-      isPending={isPending}
+      isPending={isPending || output === undefined}
       pendingLabel="Canceling payment link"
     />
   );

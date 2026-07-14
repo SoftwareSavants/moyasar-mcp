@@ -7,7 +7,7 @@ export default function PaymentCreate() {
     <PaymentCard
       payment={output?.payment}
       error={output?.error}
-      isPending={isPending}
+      isPending={isPending || output === undefined}
       pendingLabel="Processing payment"
     />
   );

@@ -7,7 +7,7 @@ export default function PaymentLinkFetch() {
     <PaymentLinkCard
       invoice={output?.invoice}
       error={output?.error}
-      isPending={isPending}
+      isPending={isPending || output === undefined}
       pendingLabel="Checking payment link"
     />
   );

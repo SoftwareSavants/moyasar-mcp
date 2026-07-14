@@ -7,7 +7,7 @@ export default function PaymentLinkCreate() {
     <PaymentLinkCard
       invoice={output?.invoice}
       error={output?.error}
-      isPending={isPending}
+      isPending={isPending || output === undefined}
       pendingLabel="Creating payment link"
     />
   );
