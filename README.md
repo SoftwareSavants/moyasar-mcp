@@ -4,6 +4,16 @@
 
 No regional payment provider offers this today. This repo is the proof that Moyasar can be first.
 
+<br>
+
+<p align="center">
+  <img src="docs/assets/payment-link-demo.png" alt="Claude creating a 150 SAR Moyasar payment link — the tool renders a live widget with a scannable QR code and an Open payment page button, right inside the conversation" width="920">
+</p>
+
+<p align="center">
+  <em>One sentence in — a scannable payment link out. Live widget, rendered by this server inside Claude.</em>
+</p>
+
 ---
 
 ## The demo
