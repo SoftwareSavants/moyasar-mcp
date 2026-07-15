@@ -39,10 +39,14 @@ export const cardStyle: CSSProperties = {
   border: "1px solid #e5e7eb",
   borderRadius: 12,
   padding: 20,
-  maxWidth: 480,
+  width: "100%",
+  boxSizing: "border-box",
   display: "flex",
   flexDirection: "column",
   gap: 12,
+  background: "Canvas",
+  color: "CanvasText",
+  colorScheme: "light dark",
 };
 
 export function Card({ children }: { children: ReactNode }) {
